@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الزهور الوردي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">متجر توليب</div>
+            <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن الزهور والهدايا...">
+    <button id="searchBtn">🔍</button>
+</div>
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>اجعل كل مناسبة خاصة مع أزهارنا</h1>
+            <p>اكتشف تشكيلتنا الواسعة من الباقات الفاخرة والنباتات المنزلية والهدايا الخاصة</p>
+            <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' })">تصفح المنتجات</button>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">التصنيفات</h2>
+        <div class="categories-container">
+            <button class="category-btn active" data-category="all">جميع المنتجات</button>
+            <button class="category-btn" data-category="bouquets">باقات الورد</button>
+            <button class="category-btn" data-category="plants">نباتات منزلية</button>
+            <button class="category-btn" data-category="gifts">هدايا خاصة</button>
+        </div>
+    </section>
+
+    <section class="filters">
+        <div class="filter-group">
+            <h3>نطاق السعر</h3>
+            <input type="range" class="price-range" id="priceRange" min="0" max="200" value="200" >
+            <div class="price-values">
+                <span>0</span>
+                <span id="priceValue">200</span>
+            </div>
+        </div>
+        
+        <div class="filter-group">
+            <h3>الألوان</h3>
+            <div class="filter-options" id="colorFilters">
+                <div class="filter-option active" data-color="all">الكل</div>
+                <div class="filter-option" data-color="red">أحمر</div>
+                <div class="filter-option" data-color="pink">وردي</div>
+                <div class="filter-option" data-color="white">أبيض</div>
+                <div class="filter-option" data-color="green">أخضر</div>
+            </div>
+        </div>
+        
+        <div class="filter-group">
+            <h3>الحجم</h3>
+            <div class="filter-options" id="sizeFilters">
+                <div class="filter-option active" data-size="all">الكل</div>
+                <div class="filter-option" data-size="small">صغير</div>
+                <div class="filter-option" data-size="medium">متوسط</div>
+                <div class="filter-option" data-size="large">كبير</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="products-grid" id="productsGrid">
+            <div class="product-card" data-id="p1" data-category="bouquets all" data-price="129" data-colors="red,pink" data-size="medium">
+                <img src="imgs/ورد طببيعي.jpg" alt="باقة ورد طبيعي فاخرة بألوان زاهية من الأحمر والوردي في تنسيق أنيق" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">باقة ورد طبيعي</h3>
+                    <div class="product-price">129 ر.س</div>
+                    <div class="product-rating">★★★★★ (124)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-id="p2" data-category="plants all" data-price="45" data-colors="green" data-size="small">
+                <img src="imgs/نبات عصاري ف وعاء.jpg" alt="نبات عصاري أخضر في وعاء فخم، مثالي لتزيين المنزل أو المكتب" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">نبات عصاري في وعاء</h3>
+                    <div class="product-price">45 ر.س</div>
+                    <div class="product-rating">★★★★☆ (89)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-id="p3" data-category="bouquets all" data-price="199" data-colors="white,pink" data-size="large">
+                <img src="imgs/ورد زفاف.jpg" alt="باقة زفاف فاخرة بتصميم كلاسيكي تجمع بين الورود البيضاء والوردية" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">باقة زفاف فاخرة</h3>
+                    <div class="product-price">199 ر.س</div>
+                    <div class="product-rating">★★★★★ (67)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-id="p4" data-category="plants all" data-price="35" data-colors="green,pink" data-size="small">
+                <img src="imgs/صبار مزهر.jpg" alt="صبار مزهر جميل بألوان خضراء وردية، يضيف لمسة جمالية لأي مساحة" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">صبار مزهر</h3>
+                    <div class="product-price">35 ر.س</div>
+                    <div class="product-rating">★★★★☆ (56)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-id="p5" data-category="gifts all" data-price="159" data-colors="red,pink" data-size="medium">
+                <img src="imgs/هدية عيد الحب.jpg" alt="هدية عيد الحب المميزة التي تشمل ورود حمراء ووردية مع هدايا تذكارية" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">هدية عيد الحب</h3>
+                    <div class="product-price">159 ر.س</div>
+                    <div class="product-rating">★★★★☆ (203)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-id="p6" data-category="plants all" data-price="179" data-colors="green" data-size="large">
+                <img src="imgs/نخل داخلى.jpg" alt="نخيل داخلي طويل الأوراق الأخضر، مثالي لمساحات المعيشة الكبيرة" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">نخيل داخلي</h3>
+                    <div class="product-price">179 ر.س</div>
+                    <div class="product-rating">★★★★☆ (42)</div>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-detail" id="productDetail">
+        <button class="back-btn" id="backButton">← رجوع إلى المتجر</button>
+        
+        <div class="product-detail-content">
+            <div class="product-gallery">
+                <img src="" alt="صورة رئيسية للمنتج" class="main-image" id="mainImage">
+                <div class="thumbnail-container" id="thumbnailContainer">
+                </div>
+            </div>
+            
+            <div class="product-detail-info">
+                <h1 id="detailTitle"></h1>
+                <div class="product-detail-price" id="detailPrice"></div>
+                <div class="product-detail-rating" id="detailRating"></div>
+                <p class="product-detail-description" id="detailDescription"></p>
+                <button class="add-to-cart-large btn-primary" id="detailAddToCartBtn">أضف إلى السلة</button>
+                
+                <div class="reviews">
+                    <h3>تقييمات العملاء</h3>
+                    <div id="productReviews">
+                         </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>سلة التسوق</h2>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart-message">سلة التسوق فارغة</div>
+        </div>
+        
+        <div class="cart-total">
+            <span>المجموع:</span>
+            <span id="cartTotal">0 ر.س</span>
+        </div>
+        
+        <button class="checkout-btn btn-primary">المتابعة للدفع</button>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>متجر توليب</h3>
+                <p>نسعى لجعل مناسباتكم أكثر جمالاً من خلال تشكيلتنا المميزة من الزهور والهدايا.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">منتجاتنا</a></li>
+                    <li><a href="#">عنا</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>وسائل التواصل</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الواتساب</a></li>
+                    <li><a href="#">إنستغرام</a></li>
+                    <li><a href="#">تويتر</a></li>
+                    <li><a href="#">البريد الإلكتروني</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2025 متجر توليب. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
